@@ -1,0 +1,1 @@
+The competition starter CSVs (`petfinder-adoption-prediction` and `petfinder-pawpularity-score`) are governed by the competition rules and are intentionally not redistributed in this repository. Download them from the Kaggle competition Data tab and place `adoption_train.csv` and `pawp_train.csv` here if you want to run `src/train_models.py` locally.

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PawBoost Studio — Zero-Backend Adoption Coach & Matching Pool</title>
+  <meta name="description" content="Browser-native adoption listing coach and budget-capped donation matching sandbox. No backend, $0 inference servers, transparent cost model." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-mark" aria-hidden="true">🐾</div>
+      <div>
+        <div class="brand-name">PawBoost Studio</div>
+        <div class="brand-sub">Zero-backend adoption coach &amp; budget-safe matching</div>
+      </div>
+    </div>
+    <div class="top-badges">
+      <span class="badge badge-green" id="inferBadge">On-device ML</span>
+      <span class="badge badge-sand">Sandbox · $0 charged</span>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Workspace views">
+    <button class="tab active" data-tab="coach" role="tab" aria-selected="true">1. Shelter Coach</button>
+    <button class="tab" data-tab="supporter" role="tab" aria-selected="false">2. Supporter &amp; Matching</button>
+    <button class="tab" data-tab="cost" role="tab" aria-selected="false">3. Cost &amp; Margin Model</button>
+  </nav>
+
+  <main class="main">
+    <!-- TAB 1: SHELTER COACH -->
+    <section id="tab-coach" class="tab-panel active">
+      <div class="grid-two">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>Listing editor</h2>
+              <p class="muted">Synthetic demo pets — built from starter data patterns. No live PetFinder data is fetched or scraped.</p>
+            </div>
+          </div>
+          <div class="presets" id="presetBar" aria-label="Synthetic demo pets"></div>
+
+          <div class="pet-hero" id="petHero"></div>
+
+          <div class="form-grid">
+            <label>Type
+              <select id="fType">
+                <option value="1">Dog</option>
+                <option value="2">Cat</option>
+              </select>
+            </label>
+            <label>Breed (top breeds)
+              <select id="fBreed"></select>
+            </label>
+            <label>Age (months): <strong id="vAge"></strong>
+              <input type="range" id="fAge" min="0" max="180" step="1" />
+            </label>
+            <label>Adoption fee (RM): <strong id="vFee"></strong>
+              <input type="range" id="fFee" min="0" max="500" step="5" />
+            </label>
+            <label>Photo count: <strong id="vPhoto"></strong>
+              <input type="range" id="fPhoto" min="0" max="10" step="1" />
+            </label>
+            <label>Video count: <strong id="vVideo"></strong>
+              <input type="range" id="fVideo" min="0" max="3" step="1" />
+            </label>
+            <label>Health
+              <select id="fHealth">
+                <option value="1">Healthy</option>
+                <option value="2">Minor injury</option>
+                <option value="3">Serious injury</option>
+              </select>
+            </label>
+            <label>Maturity size
+              <select id="fSize">
+                <option value="1">Small</option>
+                <option value="2">Medium</option>
+                <option value="3">Large</option>
+                <option value="4">Extra large</option>
+              </select>
+            </label>
+            <label class="check"><input type="checkbox" id="fVacc" /> Vaccinated</label>
+            <label class="check"><input type="checkbox" id="fDew" /> Dewormed</label>
+            <label class="check"><input type="checkbox" id="fSter" /> Sterilized</label>
+            <label>Coat color 1
+              <select id="fColor">
+                <option value="1">Black</option>
+                <option value="2">Brown</option>
+                <option value="3">Golden</option>
+                <option value="4">Yellow/Tan</option>
+                <option value="5">White</option>
+                <option value="6">Gray</option>
+                <option value="7">Cream</option>
+              </select>
+            </label>
+          </div>
+          <label class="full-label">Listing story (tokenized locally in browser)
+            <textarea id="fDesc" rows="3" placeholder="Describe personality, energy, good-with..."></textarea>
+          </label>
+          <div class="hint-row">Estimated story length: <strong id="vWords">0</strong> words</div>
+        </div>
+
+        <div>
+          <div class="card result-card">
+            <div class="result-top">
+              <div>
+                <div class="eyebrow">Expected adoption tier (AdoptionSpeed)</div>
+                <div class="big-score"><span id="expSpeed">–</span><span class="out-of">/ 4</span></div>
+                <div class="muted small">0 = fastest historical tier · 4 = slowest historical tier</div>
+              </div>
+              <div class="gauge-wrap">
+                <svg viewBox="0 0 120 70" class="gauge">
+                  <path d="M10 60 A50 50 0 0 1 110 60" fill="none" stroke="#e5ebe8" stroke-width="12" stroke-linecap="round" />
+                  <path id="gaugeArc" d="M10 60 A50 50 0 0 1 110 60" fill="none" stroke="#2f9e77" stroke-width="12" stroke-linecap="round" stroke-dasharray="157" stroke-dashoffset="157" />
+                </svg>
+                <div class="gauge-label" id="slowProb">–</div>
+                <div class="muted tiny">slow-tier probability</div>
+              </div>
+            </div>
+
+            <div class="callout-soft" id="coachVerdict"></div>
+
+            <h3>Model-tested listing levers</h3>
+            <p class="muted small">Each delta is computed by re-running the GBDT model in your browser after changing only that attribute. Correlation-based hypothesis, not a causal guarantee.</p>
+            <div id="leverList" class="lever-list"></div>
+            <button class="btn btn-primary" id="applyBestBtn" type="button">Apply top recommended edits</button>
+
+            <h3 class="mt">What the model weighs most</h3>
+            <div id="driversList" class="drivers"></div>
+          </div>
+          <div class="card cta-strip">
+            <div>
+              <strong>Ready to preview as a supporter?</strong>
+              <div class="muted small">See how the listing + budget-capped matching widget look to a donor.</div>
+            </div>
+            <button class="btn btn-dark" id="toSupporterBtn" type="button">Preview supporter view →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: SUPPORTER -->
+    <section id="tab-supporter" class="tab-panel">
+      <div class="grid-two">
+        <div class="card">
+          <div class="eyebrow">Supporter-facing widget preview</div>
+          <div id="supporterPetCard" class="supporter-pet"></div>
+          <div class="honesty-box">
+            <strong>How real money would flow (this page never charges you):</strong>
+            <ul>
+              <li><strong>Donor → Shelter / PetFinder foundation directly.</strong> In production the “Donate” button opens the shelter's own verified nonprofit payment link (merchant of record = shelter). PawBoost never holds funds and takes 0% commission.</li>
+              <li><strong>Matching sponsor → Pre-funded pool with the shelter.</strong> A corporate sponsor or donor-advised fund pre-funds a capped daily match pool directly with the charity. No PayPal balance or intermediary float is required.</li>
+              <li><strong>This demo:</strong> 100% sandbox simulation. Receipts below are local browser simulations only.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="pool-header">
+            <div>
+              <div class="eyebrow">Daily 1:1 matching pool (sandbox)</div>
+              <div class="pool-amt">RM <span id="poolLeft">500</span> <span class="muted small">left of RM <span id="poolTotalLabel">500</span></span></div>
+            </div>
+            <label class="small-label">Daily pool cap (RM)
+              <input type="number" id="poolBudgetInput" value="500" min="50" max="10000" step="50" class="small-input" />
+            </label>
+          </div>
+          <div class="bar-track"><div id="poolBar" class="bar-fill"></div></div>
+          <div class="pool-rules">
+            Guardrails active: per-pet daily match cap <strong>RM 100</strong> · per-session max <strong>5</strong> sandbox gifts · 8-second cooldown · hidden bot honeypot field · hard budget stop at RM 0 (never overspends).
+          </div>
+
+          <div class="donate-row" id="amountBtns">
+            <button class="chip" data-amt="10" type="button">RM 10</button>
+            <button class="chip selected" data-amt="25" type="button">RM 25</button>
+            <button class="chip" data-amt="50" type="button">RM 50</button>
+            <label class="custom-amt">Custom RM <input type="number" id="customAmt" min="1" max="1000" value="25" /></label>
+          </div>
+
+          <!-- Honeypot: hidden from humans, bots often fill every input -->
+          <div class="hp-field" aria-hidden="true">
+            <label>Website URL <input type="text" id="website_url" tabindex="-1" autocomplete="off" /></label>
+          </div>
+
+          <div class="match-preview" id="matchPreview"></div>
+          <button class="btn btn-primary btn-wide" id="donateBtn" type="button">Simulate gift with 1:1 match</button>
+          <div class="cooldown-msg" id="cooldownMsg"></div>
+
+          <div class="ledger-box">
+            <div class="ledger-stats" id="ledgerStats"></div>
+            <ul class="receipt-list" id="receiptList"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: COST -->
+    <section id="tab-cost" class="tab-panel">
+      <div class="grid-two">
+        <div class="card">
+          <h2>Operating cost per 1,000 active users</h2>
+          <p class="muted">Measured static asset payload from this build, combined with adjustable traffic assumptions. Inference is 100% in the visitor's browser, so there is no model-serving compute bill and no paid LLM/vector-DB API bill.</p>
+
+          <label class="full-label">Monthly active users: <strong id="vMau">1,000</strong>
+            <input type="range" id="sMau" min="100" max="1000000" step="100" value="1000" />
+          </label>
+          <div class="preset-pills" id="mauPills">
+            <button class="chip" data-mau="1000" type="button">1k</button>
+            <button class="chip" data-mau="10000" type="button">10k</button>
+            <button class="chip" data-mau="100000" type="button">100k</button>
+            <button class="chip" data-mau="1000000" type="button">1M</button>
+          </div>
+          <label class="full-label">Scenario donor conversion rate: <strong id="vConv">3</strong>%
+            <input type="range" id="sConv" min="0" max="20" step="0.5" value="3" />
+          </label>
+          <label class="full-label">Scenario average gift: RM <strong id="vGift">25</strong>
+            <input type="range" id="sGift" min="5" max="200" step="5" value="25" />
+          </label>
+          <p class="tiny muted">Conversion and average gift are illustrative scenario assumptions, not measured campaign results. Donation-processing fees (if charged by the payment provider) go from donor to provider, not to hosting.</p>
+        </div>
+
+        <div class="card">
+          <div id="costTableWrap"></div>
+          <div class="callout-green" id="marginCallout"></div>
+          <h3 class="mt">Hosting reality &amp; deployment notes</h3>
+          <ul class="clean-list small">
+            <li><strong>Recommended host:</strong> Cloudflare Pages free tier (unlimited static requests within free-plan terms) or GitHub Pages (free for public repos; soft guideline 100 GB bandwidth/month, no SLA).</li>
+            <li><strong>Cold vs cached visits:</strong> Returning visitors reuse the cached <code>model-data.js</code>; per-visit incremental transfer is tiny. Above is worst-case: every visitor downloads the entire payload fresh.</li>
+            <li><strong>Model card &amp; validation:</strong> see metrics below. Pawpularity's 12 composition tags were tested and <em>rejected</em> as an appeal predictor (they failed to beat predicting the mean).</li>
+          </ul>
+          <div id="modelCard" class="model-card"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div>PawBoost Studio · Apache-2.0 code · Model trained on Kaggle PetFinder Adoption Prediction &amp; Pawpularity starter CSVs · MIT/CC-BY starter terms apply to source data.</div>
+    <div class="muted">No affiliation with PetFinder.my beyond competition participation. No real payments, no live listing scraping, no physical merchandise.</div>
+  </footer>
+
+  <script src="model-data.js"></script>
+  <script src="features.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
