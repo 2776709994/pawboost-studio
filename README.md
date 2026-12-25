@@ -3,6 +3,8 @@
 **Zero-backend adoption listing coach and budget-capped donation matching widget**, built for the Kaggle competition [PetFinder.my – AI Fur Good](https://www.kaggle.com/competitions/petfinder-ai-fur-good) (targeting the Budget Deployment Award and Main Track).
 
 **Live demo (GitHub Pages):** https://2776709994.github.io/pawboost-studio/
+**Demo video (YouTube, 2:07):** https://youtu.be/Xg8-jSzyd78
+**Public Kaggle Notebook:** https://www.kaggle.com/code/thesamaelnox/pawboost-studio-zero-backend-adoption-coach
 
 ## What it does
 
